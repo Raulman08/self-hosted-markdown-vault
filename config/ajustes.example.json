@@ -1,0 +1,38 @@
+{
+  "espacios": { "personal": "Personal", "empresa": "Equipo" },
+  "carpeta_proyectos": "02_Proyectos",
+  "nota_estados": "",
+  "carpeta_diario": "01_Diario",
+  "nombres": { "00_Entrada": "Entrada" },
+  "acentos": { "cancion": "canción" },
+  "iconos": {
+    "00_Entrada": "entrada",
+    "01_Diario": "dia",
+    "02_Proyectos": "proyectos",
+    "03_Recursos": "recursos",
+    "04_Conocimiento": "conocimiento"
+  },
+  "acciones": [
+    {
+      "id": "traer",
+      "script": "traer.sh",
+      "git": true,
+      "icono": "traer",
+      "nombre": "Traer cambios",
+      "que": "Trae lo último del repositorio",
+      "curso": "Trayendo los cambios",
+      "fin": "Cambios traídos"
+    },
+    {
+      "id": "subir",
+      "script": "subir.sh",
+      "git": true,
+      "revisar": true,
+      "icono": "subir",
+      "nombre": "Subir todo",
+      "que": "Guarda y sube todos los archivos cambiados",
+      "curso": "Subiendo los archivos",
+      "fin": "Subida terminada"
+    }
+  ]
+}

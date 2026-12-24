@@ -1,0 +1,52 @@
+services:
+  atlas:
+    build: .
+    image: atlas:local
+    container_name: atlas
+    restart: unless-stopped
+    ports:
+      - "${ATLAS_BIND:-127.0.0.1}:${ATLAS_PORT:-8109}:8000"
+    environment:
+      - ATLAS_VAULT=/vault
+      - ATLAS_APPS=/apps
+      - ATLAS_EMPRESA=/empresa
+      - ATLAS_CLAUDE=/claude
+      - ATLAS_BUZON=/buzon
+      # Ruta de las apps tal como se escribe en las notas (para relacionar proyecto y código).
+      - APPS_PREFIX=${APPS_DIR}
+      - ATLAS_HOSTS=${ATLAS_HOSTS:-}
+      - TZ=${TZ:-UTC}
+    volumes:
+      # La vault es escribible (editar y crear notas .md); las apps, solo lectura.
+      - ${VAULT_DIR:?falta VAULT_DIR en .env}:/vault
+      # Copia de la versión anterior de cada nota editada (debe poder escribir el uid 1000).
+      - ./data/copias:/copias
+      - ${APPS_DIR:?falta APPS_DIR en .env}:/apps:ro
+      # Segundo espacio de notas (repo git). Los .git se tapan abajo: ni configuración ni credenciales entran.
+      - ${EMPRESA_DIR:?falta EMPRESA_DIR en .env}:/empresa
+      # Peticiones para el host: publicar y acciones (scripts/atender.py).
+      - ./data/buzon:/buzon
+      # De la configuración global de Claude, SOLO estas dos carpetas: el resto tiene credenciales e historiales.
+      - ${CLAUDE_DIR:?falta CLAUDE_DIR en .env}/agents:/claude/agents:ro
+      - ${CLAUDE_DIR}/skills:/claude/skills:ro
+      # Nombres y botones (config/ajustes.json). Tras cambiarlo: docker compose restart.
+      - ./config:/app/config:ro
+      # La interfaz se monta para que sus cambios se vean sin reconstruir.
+      - ./static:/app/static:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s
+    mem_limit: 256m
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /empresa/.git:ro,size=4k,mode=0555
+      - /vault/.git:ro,size=4k,mode=0555
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

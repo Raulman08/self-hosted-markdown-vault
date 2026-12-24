@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas</title>
+<meta name="description" content="Notas y código del servidor">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Atlas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/img/icono-180.png">
+<link rel="stylesheet" href="/static/css/atlas.css">
+<link rel="stylesheet" href="/static/css/lectura.css">
+<link rel="stylesheet" href="/static/css/editor.css">
+<script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<div class="progreso" id="progreso" hidden></div>
+<aside class="lateral" id="lateral" aria-label="Navegación"></aside>
+<div class="velo" id="velo"></div>
+<div class="escena">
+  <header class="barra" id="barra"></header>
+  <main id="contenido" tabindex="-1"></main>
+</div>
+<nav class="pestanas" id="pestanas" aria-label="Secciones principales"></nav>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<noscript>Atlas necesita JavaScript para mostrar las notas.</noscript>
+</body>
+</html>

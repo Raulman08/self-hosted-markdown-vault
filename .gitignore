@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Datos de ejecución: copias de notas y buzón con el host
+data/
+
+# Configuración local
+.env*
+!.env.example
+config/*
+!config/ajustes.example.json
+docker-compose.override.yml
+
+capturas/
+*.log
