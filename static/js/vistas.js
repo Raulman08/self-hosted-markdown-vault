@@ -92,12 +92,13 @@ export async function vistaInicio() {
   if (!cimas.length) for (const s of home.sections) cimas.push({ nombre: limpio(s.path), href: href(notas, s.path), n: s.count });
   if (a) cimas.push({ nombre: 'Código', href: href('apps'), n: a.raiz.total });
   const ultimo = home.recent[0];
+  const mapa = relieve(cimas);
   const el = h('div', { class: 'portada' },
-    h('div', { class: 'mapa' }, relieve(cimas),
+    h('div', { class: 'mapa' }, mapa.caja,
       h('div', { class: 'titular' }, h('div', { class: 'cabecera-mapa' }, h('h1', {}, 'Atlas'), selectorEspacio()),
         ultimo && h('p', {}, 'Último cambio ', haceCuanto(ultimo.mtime), ', en ', h('a', { href: href(ultimo.root, ultimo.path) }, tituloDe(ultimo))))),
     h('div', { class: 'columnas' }, seccionRecientes(home.recent), publica ? ladoCompartido(porSubir, sinc) : seccionProyectos(home.projects)));
-  return { titulo: publica ? espacio.nombre : 'Atlas', el, barra: {}, clase: 'es-portada' };
+  return { titulo: publica ? espacio.nombre : 'Atlas', el, barra: {}, clase: 'es-portada', alMontar: mapa.trazar };
 }
 
 /* ---------- Carpetas ---------- */

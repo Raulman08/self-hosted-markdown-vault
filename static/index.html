@@ -15,14 +15,33 @@
 <link rel="manifest" href="/static/manifest.webmanifest">
 <link rel="icon" href="/static/img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/static/img/icono-180.png">
+<script type="module" src="/static/js/app.js"></script>
+<style>
+/* Indicador de carga: aquí para que se pinte antes de que lleguen los estilos. El dibujo tarda un poco en asomar, así que en cargas rápidas no se ve. */
+.carga { --papel: #fafbfc; --curvas: #466080; --cumbre: #a3195b; position: fixed; z-index: 75; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.carga.arranque { background: var(--papel); transition: opacity .24s; }
+.carga.fuera { opacity: 0; }
+.carga svg { width: 124px; fill: none; stroke: var(--curvas); stroke-linejoin: round; animation: asoma .35s .15s both; }
+.carga path { vector-effect: non-scaling-stroke; stroke-width: 1.4; animation: sube 1.7s calc(var(--i) * .17s) ease-in-out infinite both; }
+.carga .pico { fill: var(--cumbre); stroke: none; animation: none; }
+@keyframes asoma { from { opacity: 0; } }
+@keyframes sube { 0%, 100% { opacity: .2; } 45% { opacity: 1; } }
+@media (prefers-color-scheme: dark) { .carga { --papel: #121418; --curvas: #96b2d6; --cumbre: #ff8dbd; } }
+@media (prefers-reduced-motion: reduce) { .carga path { animation: none; } }
+</style>
+</head>
+<body>
+<div class="carga arranque" id="carga" role="status" aria-label="Cargando"><svg viewBox="40 80 450 370" aria-hidden="true">
+  <path style="--i:0" d="M460 236Q476 268 469 302Q463 336 434 359Q406 383 375 397Q344 411 314 423Q284 436 250 436Q217 437 188 422Q159 408 136 389Q113 370 93 348Q73 325 62 296Q52 268 50 235Q48 202 60 169Q72 135 106 115Q139 96 179 101Q218 106 248 117Q278 128 306 134Q333 141 362 152Q391 163 417 184Q443 205 460 236z"/>
+  <path style="--i:1" d="M414 236Q426 260 420 285Q415 311 395 328Q374 346 351 357Q328 368 306 377Q283 386 257 387Q232 387 210 376Q188 366 171 352Q153 337 138 320Q123 303 116 281Q108 260 107 235Q107 211 116 186Q125 161 150 146Q174 132 204 134Q233 137 256 145Q279 152 300 157Q321 162 343 171Q364 180 383 196Q402 213 414 236z"/>
+  <path style="--i:2" d="M373 235Q381 252 377 269Q374 287 360 299Q346 312 330 320Q314 328 298 334Q282 341 264 341Q247 341 231 334Q216 326 203 316Q191 307 180 294Q170 282 165 267Q160 252 160 235Q160 218 166 201Q173 183 190 173Q207 163 227 164Q247 165 264 170Q280 175 295 179Q310 182 325 189Q340 196 353 207Q365 219 373 235z"/>
+  <path style="--i:3" d="M338 234Q342 244 340 254Q338 265 329 273Q321 281 312 286Q302 291 292 294Q282 298 272 298Q261 298 251 294Q241 290 234 284Q226 277 220 270Q214 262 211 253Q208 244 208 233Q208 223 212 213Q216 202 226 196Q237 190 249 190Q261 190 271 193Q281 196 290 198Q300 201 309 205Q318 209 325 216Q333 224 338 234z"/>
+  <path class="pico" d="M272 196l37 62h-74z"/>
+</svg></div>
 <link rel="stylesheet" href="/static/css/atlas.css">
 <link rel="stylesheet" href="/static/css/lectura.css">
 <link rel="stylesheet" href="/static/css/editor.css">
-<script type="module" src="/static/js/app.js"></script>
-</head>
-<body>
 <a class="salto" href="#contenido">Ir al contenido</a>
-<div class="progreso" id="progreso" hidden></div>
 <aside class="lateral" id="lateral" aria-label="Navegación"></aside>
 <div class="velo" id="velo"></div>
 <div class="escena">
@@ -31,6 +50,6 @@
 </div>
 <nav class="pestanas" id="pestanas" aria-label="Secciones principales"></nav>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
-<noscript>Atlas necesita JavaScript para mostrar las notas.</noscript>
+<noscript><style>.carga { display: none; }</style>Atlas necesita JavaScript para mostrar las notas.</noscript>
 </body>
 </html>

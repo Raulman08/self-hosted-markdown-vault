@@ -27,11 +27,15 @@ function pintar(lienzo, cimas, ancho, alto) {
   lienzo.width = W;
   lienzo.height = H;
   const tono = matchMedia('(prefers-color-scheme: dark)').matches ? noche : claro;
-  const campo = new Float32Array(W * H);
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const px = x / esc;
-      const py = y / esc;
+  // El relieve es suave: se calcula en una malla de 1 de cada 4 puntos y se interpola el resto.
+  const M = 4;
+  const mw = Math.ceil(W / M) + 1;
+  const mh = Math.ceil(H / M) + 1;
+  const malla = new Float32Array(mw * mh);
+  for (let y = 0; y < mh; y++) {
+    for (let x = 0; x < mw; x++) {
+      const px = (x * M) / esc;
+      const py = (y * M) / esc;
       // Se deforman las coordenadas para que las curvas no salgan redondas.
       const u = px + 17 * Math.sin(py / 47 + 1.3) + 8 * Math.sin(py / 19 + px / 61);
       const v = py + 14 * Math.sin(px / 58 + 0.6) + 6 * Math.sin(px / 23 - py / 41);
@@ -42,18 +46,31 @@ function pintar(lienzo, cimas, ancho, alto) {
         const d = dx * dx + dy * dy;
         if (d < 9) z += c.alto * Math.exp(-d);
       }
-      campo[y * W + x] = z * PASOS;
+      malla[y * mw + x] = z * PASOS;
+    }
+  }
+  const campo = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) {
+    const fy = (y % M) / M;
+    const f = Math.floor(y / M) * mw;
+    for (let x = 0; x < W; x++) {
+      const fx = (x % M) / M;
+      const i = f + Math.floor(x / M);
+      const a = malla[i] + (malla[i + 1] - malla[i]) * fx;
+      const b = malla[i + mw] + (malla[i + mw + 1] - malla[i + mw]) * fx;
+      campo[y * W + x] = a + (b - a) * fy;
     }
   }
   const ctx = lienzo.getContext('2d');
   const img = ctx.createImageData(W, H);
+  const { data } = img;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       const z = campo[i];
       const gx = campo[x < W - 1 ? i + 1 : i] - campo[x ? i - 1 : i];
       const gy = campo[y < H - 1 ? i + W : i] - campo[y ? i - W : i];
-      const pend = Math.hypot(gx, gy) / 2 || 1e-6;
+      const pend = Math.sqrt(gx * gx + gy * gy) / 2 || 1e-6;
       const nivel = Math.round(z);
       const gorda = nivel % 5 === 0;
       const dist = Math.abs(z - nivel) / pend / esc;
@@ -61,15 +78,17 @@ function pintar(lienzo, cimas, ancho, alto) {
       const t = Math.min(1, Math.floor(z) / PASOS);
       for (let k = 0; k < 3; k++) {
         const base = tono.mar[k] + (tono.cima[k] - tono.mar[k]) * t;
-        img.data[i * 4 + k] = base + (tono.tinta[k] - base) * a;
+        data[i * 4 + k] = base + (tono.tinta[k] - base) * a;
       }
-      img.data[i * 4 + 3] = 255;
+      data[i * 4 + 3] = 255;
     }
   }
   ctx.putImageData(img, 0, 0);
 }
 
-/** zonas: [{ nombre, href, n, unidad }] */
+const pintados = new Map(); // pintar las curvas cuesta: se guarda el último dibujo de cada mapa
+
+/** zonas: [{ nombre, href, n, unidad }]. Devuelve la caja y `trazar`, que se llama al ponerla en la página. */
 export function relieve(zonas) {
   const lienzo = h('canvas', { 'aria-hidden': 'true' });
   const enlaces = zonas.map((z) => h('a', { class: 'cima', href: z.href },
@@ -94,10 +113,18 @@ export function relieve(zonas) {
       const r = Math.min(150, ancho / 4.6) * (0.62 + 0.5 * alto1);
       return { px: zona.x + s.x * zona.w, py: zona.y + s.y * zona.h, alto: alto1, rx: r * 1.15, ry: r * 0.72 };
     });
-    pintar(lienzo, cimas, ancho, alto);
+    const quien = zonas.map((z) => z.href).join();
+    const como = JSON.stringify([ancho, alto, devicePixelRatio, matchMedia('(prefers-color-scheme: dark)').matches, cimas]);
+    const ya = pintados.get(quien);
+    if (ya?.como === como) {
+      lienzo.width = ya.lienzo.width;
+      lienzo.height = ya.lienzo.height;
+      lienzo.getContext('2d').drawImage(ya.lienzo, 0, 0);
+    } else pintar(lienzo, cimas, ancho, alto);
+    pintados.set(quien, { como, lienzo });
   };
   const ro = new ResizeObserver(() => requestAnimationFrame(() => trazar()));
   ro.observe(caja);
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => caja.isConnected && trazar(true));
-  return caja;
+  return { caja, trazar: () => trazar() };
 }

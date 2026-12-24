@@ -33,12 +33,12 @@
 .banda { order: -1; }
 .fila-utiles { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .util { width: 40px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--tinta-2); flex: none; }
-.util:hover { background: var(--toque); color: var(--tinta); }
+@media (hover: hover) and (pointer: fine) { .util:hover { background: var(--toque); color: var(--tinta); } }
 @media (pointer: coarse) { .util { width: 44px; height: 44px; } }
 
 .sugerencias { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 8px 14px; border-top: 1px solid var(--linea); background: var(--hundido); scrollbar-width: none; }
 .sugerencias button { flex: none; text-align: left; padding: 5px 13px 6px; min-height: 44px; border-radius: 10px; background: var(--capa); font-size: .9063rem; font-weight: 550; line-height: 1.25; }
-.sugerencias button:hover { color: var(--acento); }
+@media (hover: hover) and (pointer: fine) { .sugerencias button:hover { color: var(--acento); } }
 .sugerencias small { display: block; font-weight: 400; font-size: .7813rem; color: var(--tinta-3); }
 
 .banda { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 9px 20px; font-size: .9063rem; line-height: 1.4; background: var(--hundido); border-bottom: 1px solid var(--linea); }
@@ -119,7 +119,7 @@ p.u[data-vacio]:empty:not(:focus)::before { content: ""; }
 .fuente { cursor: text; border-radius: 10px; }
 .fuente > * + * { margin-top: 1em; }
 .fuente > .propiedades { margin-bottom: 0; }
-@media (hover: hover) { .fuente:hover { box-shadow: 0 0 0 1px var(--linea-2); } }
+@media (hover: hover) and (pointer: fine) { .fuente:hover { box-shadow: 0 0 0 1px var(--linea-2); } }
 .regla { padding: 12px 0; cursor: pointer; }
 .prosa .regla hr { margin: 0; }
 .papel-bloque { display: block; width: 100%; min-height: 3lh; border: 0; border-radius: 10px; padding: 14px 16px; resize: none; outline: none; overflow: hidden; background: var(--hundido); color: var(--tinta); caret-color: var(--acento); font: 1rem/1.55 var(--mono); tab-size: 2; }

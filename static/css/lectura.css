@@ -15,13 +15,13 @@
 .margen h2 { font-size: .8438rem; font-weight: 600; color: var(--tinta-2); margin-bottom: 7px; }
 .margen .indice { border-left: 1px solid var(--linea); margin-bottom: 30px; }
 .margen .indice a { display: block; padding: 4px 0 4px calc(13px + var(--n) * 12px); margin-left: -1px; border-left: 2px solid transparent; color: var(--tinta-3); line-height: 1.36; }
-.margen .indice a:hover { color: var(--tinta); }
+@media (hover: hover) and (pointer: fine) { .margen .indice a:hover { color: var(--tinta); } }
 .margen .indice a[aria-current] { color: var(--acento); border-color: var(--acento); font-weight: 550; }
 .vinculos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 26px 36px; }
 .vinculos a { display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 10px; padding: 7px 0; }
 .vinculos .ico { color: var(--tinta-3); margin-top: 2px; }
 .vinculos .tit { font-weight: 500; }
-.vinculos a:hover .tit { color: var(--acento); }
+@media (hover: hover) and (pointer: fine) { .vinculos a:hover .tit { color: var(--acento); } }
 .vinculos .sitio { font-size: .7813rem; }
 
 .corte { padding: 11px 14px; margin-bottom: 18px; border-radius: 10px; background: var(--hundido); font-size: .9063rem; }
@@ -40,13 +40,14 @@
 .prosa > :first-child { margin-top: 0; }
 .prosa :is(h2, h3, h4) + * { margin-top: .6em; }
 .marca { display: inline-block; vertical-align: -.05em; margin-left: .4em; color: var(--tinta-3); opacity: 0; transition: opacity .15s; }
-:is(h1, h2, h3, h4):hover > .marca, .marca:focus-visible { opacity: 1; }
+.marca:focus-visible { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { :is(h1, h2, h3, h4):hover > .marca { opacity: 1; } }
 .prosa a:not(.marca) { color: var(--acento); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--acento) 38%, transparent); text-underline-offset: .19em; }
-.prosa a:not(.marca):hover { text-decoration-color: currentColor; }
+@media (hover: hover) and (pointer: fine) { .prosa a:not(.marca):hover { text-decoration-color: currentColor; } }
 .externo::after { content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .22em; border: solid currentColor; border-width: 1.5px 1.5px 0 0; vertical-align: .24em; opacity: .65; }
 .roto { color: var(--tinta-3); text-decoration: underline dotted; text-underline-offset: .2em; cursor: help; }
 .prosa a.falta { color: var(--tinta-2); text-decoration: underline dashed; text-decoration-color: var(--acento); }
-.prosa a.falta:hover { color: var(--acento); }
+@media (hover: hover) and (pointer: fine) { .prosa a.falta:hover { color: var(--acento); } }
 .prosa ul, .prosa ol { padding-left: 1.45em; }
 .prosa ul { list-style: disc; }
 .prosa ol { list-style: decimal; }
@@ -64,7 +65,7 @@
 .prosa blockquote > * + *, .cuerpo > * + * { margin-top: .65em; }
 .etiqueta { font-size: .8438rem; color: var(--tinta-2); background: var(--toque); border-radius: 6px; padding: .12em .55em; line-height: 1.5; position: relative; }
 .etiqueta::after { content: ""; position: absolute; inset: -9px -2px; }
-.etiqueta:hover { color: var(--acento); }
+@media (hover: hover) and (pointer: fine) { .etiqueta:hover { color: var(--acento); } }
 .prosa :not(pre) > code { font: .875em var(--mono); background: var(--toque); border-radius: 5px; padding: .13em .36em; overflow-wrap: anywhere; }
 .prosa kbd { border: 1px solid var(--linea-2); border-bottom-width: 2px; border-radius: 5px; padding: .05em .4em; color: var(--tinta); }
 
@@ -109,7 +110,7 @@ details > summary > .ico:is(:first-child, :last-child) { transition: transform .
 .codigo { background: var(--hundido); border-radius: 12px; overflow: hidden; }
 .cinta { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 16px; min-height: 38px; font-size: .8125rem; color: var(--tinta-3); }
 .copia { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 8px; color: var(--tinta-2); font-size: .8125rem; }
-.copia:hover { background: var(--toque); }
+@media (hover: hover) and (pointer: fine) { .copia:hover { background: var(--toque); } }
 @media (pointer: coarse) { .copia { min-height: 44px; } }
 .codigo pre { overflow-x: auto; padding: 2px 16px 15px; font: .8594rem/1.6 var(--mono); tab-size: 2; overscroll-behavior-x: contain; }
 .prosa .codigo pre code { font: inherit; }
@@ -124,7 +125,7 @@ details > summary > .ico:is(:first-child, :last-child) { transition: transform .
 .visor:not(.ajusta) .bloque { content-visibility: visible; }
 .num { position: sticky; left: 0; z-index: 1; text-align: right; padding-right: 14px; color: var(--tinta-3); background: var(--hundido); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; opacity: .85; }
 .num::before { content: attr(data-n); }
-.num:hover { color: var(--acento); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .num:hover { color: var(--acento); opacity: 1; } }
 .txt { white-space: pre; padding-right: 20px; }
 .ajusta .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .linea.fijada, .linea.fijada .num { background: color-mix(in srgb, var(--acento) 15%, var(--hundido)); }
